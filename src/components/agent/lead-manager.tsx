@@ -44,7 +44,7 @@ export default function LeadManager({ userId }: { userId: string }) {
     const [remarks, setRemarks] = useState('')
     const [logging, setLogging] = useState(false)
 
-    const supabase = createClient()
+    const supabase: any = createClient()
     const router = useRouter()
 
     const handleSearch = async () => {

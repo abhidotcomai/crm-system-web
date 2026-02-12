@@ -49,7 +49,7 @@ export default function AgentDashboard() {
     const [logging, setLogging] = useState(false)
     const [success, setSuccess] = useState(false)
 
-    const supabase = createClient()
+    const supabase: any = createClient()
 
     const resetAll = () => {
         setMode('home')
@@ -93,7 +93,7 @@ export default function AgentDashboard() {
                 .insert({
                     mobile_number: mobile,
                     name: name || 'Unknown',
-                    source,
+                    source: source as 'Meta' | 'IVR' | 'Manual',
                 })
                 .select()
                 .single()
